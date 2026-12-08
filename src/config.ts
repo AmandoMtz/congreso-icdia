@@ -1,9 +1,28 @@
-/** Completa aquí únicamente información aprobada por el comité organizador. */
-export const event = {
-  name: "Congreso ICDIA",
+import type { ConferenceId, PaletteId } from "./content";
+
+/**
+ * Configuración editable por el comité organizador.
+ * Las dos marcas son propuestas visuales: al elegir la definitiva, puedes
+ * ocultar el comparador y fijar los valores predeterminados.
+ */
+export const siteConfig: {
+  defaultConference: ConferenceId;
+  defaultPalette: PaletteId;
+  showIdentityPreview: boolean;
+  eventYear: string;
+  date: string;
+  venue: string;
+  registrationUrl: string;
+  contactEmail: string;
+  programUrl: string;
+} = {
+  defaultConference: "enginex",
+  defaultPalette: "vino",
+  showIdentityPreview: false,
+  eventYear: "2027",
   date: "Fecha por confirmar",
-  venue: "Sede por confirmar",
-  registrationUrl: "", // URL HTTPS del formulario oficial (Microsoft Forms, etc.).
-  contactEmail: "", // Correo autorizado del comité; vacío muestra el estado pendiente.
-  programUrl: "", // URL HTTPS o ruta /programa.pdf (colocar PDF en public).
+  venue: "Tampico, México · sede por confirmar",
+  registrationUrl: "",
+  contactEmail: "",
+  programUrl: "",
 };

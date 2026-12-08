@@ -1,837 +1,234 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowUpRight,
-  ArrowRight,
-  Menu,
-  X,
-  ChevronDown,
-  MapPin,
-  CalendarDays,
-  Network,
-  BrainCircuit,
-  ChartNoAxesCombined,
-  ScanEye,
-  Cpu,
-  ShieldCheck,
-  MoveUpRight,
-  Mail,
-  GraduationCap,
-  Plus,
-  Minus,
+  ArrowRight, ArrowUpRight, Atom, BookOpen, Bot, BrainCircuit, Building2,
+  CalendarDays, ChevronDown, ChevronUp, CircuitBoard, ClipboardList,
+  Cpu, Factory, Globe2, Handshake, HeartPulse, Leaf, Mail, MapPin, Menu,
+  Microscope, MoveUpRight, Network, Orbit, Plus, Search, ShieldCheck,
+  Sparkles, Waves, X,
 } from "lucide-react";
-import { event } from "./config";
+import { conferences, type Language } from "./content";
+import { siteConfig } from "./config";
 
-const details = [
-  [
-    "Comité organizador",
-    "Investigación que nos reúne",
-    "La organización del Congreso ICDIA está a cargo de investigadores de la Facultad de Ingeniería Tampico de la Universidad Autónoma de Tamaulipas. La integración nominal del comité organizador y científico se publicará una vez confirmada.",
+const icons = [BrainCircuit, Cpu, Building2, Leaf, Bot, Atom, Sparkles, Handshake, HeartPulse, Network];
+const details = {
+  es: [
+    { name: "Convocatoria", heading: "Investigación que merece compartirse", text: "Las modalidades de envío, requisitos de los manuscritos, lineamientos editoriales, criterios de evaluación y fechas límite se anunciarán en la convocatoria oficial. Por ahora no se ha habilitado la recepción de trabajos." },
+    { name: "Fechas importantes", heading: "Tu calendario académico", text: "El calendario de envío de trabajos, revisión, notificación, registro y celebración de la conferencia está pendiente de confirmación. No se anuncian fechas no aprobadas." },
+    { name: "Programa y actividades", heading: "Ideas, diálogo y nuevas conexiones", text: "Se contemplan espacios para conferencias, presentaciones de investigación, pósteres y actividades académicas. Las sesiones, horarios y participantes quedarán sujetos al programa oficial." },
+    { name: "Comité científico", heading: "Calidad académica e integridad", text: "La integración del comité organizador y científico, así como los procedimientos de evaluación y dictamen, se publicarán una vez que sean aprobados." },
+    { name: "Sede y modalidad", heading: "Un encuentro sin fronteras", text: "La ubicación, modalidad presencial, virtual o híbrida, las posibles cuotas y los requisitos de asistencia se comunicarán únicamente cuando exista información oficial." },
   ],
-  [
-    "Convocatoria",
-    "Comparte tu investigación",
-    "El congreso contempla un espacio para trabajos de ciencia de datos e inteligencia artificial. Las bases, modalidades de participación, criterios de revisión y fechas de envío se anunciarán en la convocatoria oficial. La recepción de trabajos aún no está abierta.",
+  en: [
+    { name: "Call for papers", heading: "Research worth sharing", text: "Submission formats, manuscript requirements, editorial guidelines, review criteria, and deadlines will be announced in the official call for papers. Submissions have not yet opened." },
+    { name: "Important dates", heading: "Your academic calendar", text: "Dates for submissions, peer review, decisions, registration, and the conference are yet to be confirmed. No unapproved dates are announced." },
+    { name: "Program & activities", heading: "Ideas, dialogue and new connections", text: "The proposed program may include keynotes, research presentations, posters, and academic activities. Sessions, speakers, and schedules are subject to an official program." },
+    { name: "Scientific committee", heading: "Academic quality and integrity", text: "Names of organizing and scientific committee members and the review process will be published once officially approved." },
+    { name: "Venue & format", heading: "A meeting without boundaries", text: "Venue, on-site, virtual or hybrid format, potential fees, and attendance requirements will be published only after official confirmation." },
   ],
-  [
-    "Trabajos aceptados",
-    "Conocimiento para compartir",
-    "El listado se publicará después del proceso de evaluación establecido en la convocatoria. Por el momento no hay trabajos anunciados.",
-  ],
-  [
-    "Fechas importantes",
-    "Planea tu participación",
-    "Las fechas de convocatoria, envío de trabajos, notificación de resultados, registro y celebración del congreso están por confirmar. Consulta esta sección cuando se publique el calendario oficial.",
-  ],
-  [
-    "Conferencistas",
-    "Voces que amplían perspectivas",
-    "La lista de conferencistas y sus semblanzas se anunciará al confirmar su participación. Los ejes propuestos abarcan ciencia de datos, aprendizaje automático e inteligencia artificial responsable.",
-  ],
-  [
-    "Talleres",
-    "Aprender haciendo",
-    "Se proponen talleres prácticos de análisis de datos, aprendizaje automático y herramientas de inteligencia artificial. Temas definitivos, requisitos, cupos y horarios por confirmar.",
-  ],
-  [
-    "Pósteres y demostraciones",
-    "Ideas que se pueden ver",
-    "Un espacio propuesto para presentar avances de investigación, prototipos y aplicaciones. Los formatos y requisitos de participación se publicarán en la convocatoria.",
-  ],
-  [
-    "Sede",
-    "Un punto de encuentro",
-    "La comunidad organizadora pertenece a la Facultad de Ingeniería Tampico, UAT. La sede, modalidad y los espacios específicos del evento serán anunciados por el comité.",
-  ],
-];
-const topics = [
-  {
-    icon: ChartNoAxesCombined,
-    title: "Ciencia de datos",
-    text: "De los datos al conocimiento: análisis, visualización y descubrimiento de patrones.",
-    tag: "ANÁLISIS · VISUALIZACIÓN",
+};
+const ui = {
+  es: {
+    edition: "PROPUESTA ACADÉMICA INTERNACIONAL · 2027",
+    identity: "Explorador de identidad", previewHint: "Compara las dos propuestas en vivo",
+    conference: "Nombre del congreso", palette: "Paleta de colores", language: "Idioma",
+    navHome: "Inicio", navAbout: "Nosotros", navTracks: "Líneas temáticas", navDetails: "El congreso", navContact: "Contacto", navJoin: "Participar",
+    heroEyebrow: "CONFERENCIA INTERNACIONAL · EDICIÓN 2027", heroLabel: "INVESTIGACIÓN · INGENIERÍA · TECNOLOGÍA",
+    heroDescription: "Un punto de encuentro para la ciencia, las ideas que transforman y las tecnologías que definen el futuro.",
+    discover: "Explorar áreas de investigación", know: "Conoce el congreso", status: "PROGRAMA EN PREPARACIÓN",
+    dateLabel: "Fecha", venueLabel: "Sede", identityLine: "INVESTIGACIÓN GLOBAL / IMPACTO REAL",
+    aboutEyebrow: "01 / ACERCA DE LA CONFERENCIA", aboutTitle: "Ideas que trascienden. Conocimiento que conecta.",
+    purpose: "Nuestro propósito", mission: "Misión", vision: "Visión", objective: "Objetivo general",
+    themeLabel: "TEMA CENTRAL 2027", themeAside: "Una visión compartida para nuevas posibilidades.",
+    valuesEyebrow: "02 / LO QUE NOS DEFINE", valuesTitle: "Los principios detrás del progreso.",
+    tracksEyebrow: "03 / ÁREAS DE INVESTIGACIÓN", tracksTitle: "Un espacio para cada frontera del conocimiento.",
+    tracksSub: "Explora las líneas temáticas propuestas y las áreas de especialidad. Los ejes definitivos estarán sujetos a la convocatoria oficial.",
+    tracksWord: "líneas temáticas", areasWord: "áreas de especialidad", searchPlaceholder: "Buscar líneas o áreas (p. ej., robótica)",
+    showMore: "Ver las 8 áreas", showLess: "Mostrar menos", allTracks: "Expandir todas", collapseTracks: "Contraer todas", noResults: "No hay resultados para esta búsqueda.",
+    detailsEyebrow: "04 / INFORMACIÓN ACADÉMICA", detailsTitle: "Todo empieza con una gran pregunta.",
+    detailsSub: "Consulta los apartados informativos. Los avisos oficiales aparecerán cuando el comité los confirme.",
+    pending: "INFORMACIÓN POR CONFIRMAR", infoNote: "La información definitiva se publicará tras su aprobación.",
+    program: "Programa preliminar", programText: "Las actividades y el programa científico se publicarán tras su confirmación.", programCTA: "Consultar programa",
+    communityEyebrow: "05 / COLABORACIÓN", communityTitle: "La innovación sucede cuando trabajamos juntos.",
+    communityText: "Una conferencia internacional cobra vida con la participación de la academia, los sectores productivos y las redes de investigación.",
+    community1: "Academia e investigación", community2: "Industria y tecnología", community3: "Cooperación internacional",
+    partners: "Instituciones y patrocinadores por anunciar. No se atribuyen alianzas ni respaldos no confirmados.",
+    registerEyebrow: "06 / REGISTRO E INFORMACIÓN", registerTitle: "El siguiente avance comienza con una conversación.",
+    registerText: "Entérate de las futuras modalidades de participación y prepara tu contribución científica.",
+    registerCardTitle: "Sé parte de la próxima edición.", registerCardText: "Convocatoria, calendario, cuotas (si existieran) y registro oficial pendientes de publicación.",
+    registerAvailable: "REGISTRO DISPONIBLE", registerPending: "REGISTRO PRÓXIMAMENTE", registerButton: "Ir al registro oficial", registerPendingButton: "Consultar convocatoria",
+    faqEyebrow: "PREGUNTAS FRECUENTES", faqTitle: "Lo que necesitas saber.",
+    faq: [
+      ["¿Quiénes pueden participar?", "Investigadores, docentes, estudiantes de posgrado, profesionales y representantes de la industria interesados en ingeniería, innovación y tecnología. Los requisitos específicos serán anunciados en la convocatoria."],
+      ["¿Se recibirán artículos y pósteres?", "Las modalidades de presentación, extensiones de trabajos, revisión por pares y políticas de publicación aún no están definidas oficialmente."],
+      ["¿Será presencial, virtual o híbrido?", "La sede y la modalidad del evento aún están pendientes de confirmación."],
+      ["¿La participación tiene costo?", "Por ahora no se ha anunciado ninguna cuota. Los importes, si aplican, se publicarán junto con las instrucciones oficiales."],
+    ],
+    contactEyebrow: "07 / CONTACTO", contactTitle: "Construyamos la siguiente conexión.",
+    contactText: "El canal de contacto del comité organizador se anunciará aquí cuando esté disponible.",
+    contactEmail: "Correo del comité", contactEmpty: "Pendiente de publicación", locationTitle: "Sede y formato", locationEmpty: "Por anunciar", resourcesTitle: "Recursos académicos", resourcesEmpty: "Convocatoria y programa por publicar",
+    footerMessage: "Una propuesta de conferencia científica internacional para 2027.", footerDisclaimer: "Ejes temáticos propuestos · Sin fechas, patrocinios ni registro confirmados.",
+    backTop: "Volver al inicio", titleVariant: "Conferencia internacional", copyHint: "Puedes compartir la combinación elegida desde la URL.",
   },
-  {
-    icon: BrainCircuit,
-    title: "Inteligencia artificial",
-    text: "Modelos que aprenden y nuevas formas de resolver problemas complejos.",
-    tag: "MACHINE LEARNING · IA GENERATIVA",
+  en: {
+    edition: "INTERNATIONAL ACADEMIC CONCEPT · 2027",
+    identity: "Identity explorer", previewHint: "Compare both proposals live",
+    conference: "Conference name", palette: "Color palette", language: "Language",
+    navHome: "Home", navAbout: "About", navTracks: "Research tracks", navDetails: "Conference", navContact: "Contact", navJoin: "Participate",
+    heroEyebrow: "INTERNATIONAL CONFERENCE · 2027 EDITION", heroLabel: "RESEARCH · ENGINEERING · TECHNOLOGY",
+    heroDescription: "A meeting point for science, transformative ideas, and technologies shaping our future.",
+    discover: "Explore research tracks", know: "Discover the conference", status: "PROGRAM IN DEVELOPMENT",
+    dateLabel: "Date", venueLabel: "Venue", identityLine: "GLOBAL RESEARCH / REAL IMPACT",
+    aboutEyebrow: "01 / ABOUT THE CONFERENCE", aboutTitle: "Ideas that transcend. Knowledge that connects.",
+    purpose: "Our purpose", mission: "Mission", vision: "Vision", objective: "General objective",
+    themeLabel: "2027 CONFERENCE THEME", themeAside: "A shared vision for new possibilities.",
+    valuesEyebrow: "02 / OUR PRINCIPLES", valuesTitle: "The values behind progress.",
+    tracksEyebrow: "03 / RESEARCH AREAS", tracksTitle: "A place for every frontier of knowledge.",
+    tracksSub: "Explore the proposed conference tracks and research areas. The final tracks will be subject to the official call for papers.",
+    tracksWord: "research tracks", areasWord: "research areas", searchPlaceholder: "Search tracks or areas (e.g., robotics)",
+    showMore: "View all 8 areas", showLess: "Show less", allTracks: "Expand all", collapseTracks: "Collapse all", noResults: "No results match your search.",
+    detailsEyebrow: "04 / CONFERENCE INFORMATION", detailsTitle: "Everything starts with a great question.",
+    detailsSub: "Explore the information sections. Official updates will appear once confirmed by the committee.",
+    pending: "INFORMATION TO BE CONFIRMED", infoNote: "This website is a visual identity proposal, not an open call for papers.",
+    program: "Preliminary program", programText: "Activities and the scientific program will be published following official confirmation.", programCTA: "View program",
+    communityEyebrow: "05 / COLLABORATION", communityTitle: "Innovation happens when we work together.",
+    communityText: "An international conference comes alive through the participation of academia, industry, and research networks.",
+    community1: "Academia & research", community2: "Industry & technology", community3: "International cooperation",
+    partners: "Partner institutions and sponsors will be announced. No unconfirmed institutional endorsements are implied.",
+    registerEyebrow: "06 / REGISTRATION & INFORMATION", registerTitle: "The next breakthrough begins with a conversation.",
+    registerText: "Discover future participation formats and prepare your scientific contribution.",
+    registerCardTitle: "Be part of the next edition.", registerCardText: "Call for papers, calendar, possible fees, and official registration have yet to be published.",
+    registerAvailable: "REGISTRATION OPEN", registerPending: "REGISTRATION COMING SOON", registerButton: "Official registration", registerPendingButton: "Explore the call for papers",
+    faqEyebrow: "FREQUENTLY ASKED QUESTIONS", faqTitle: "Everything you need to know.",
+    faq: [
+      ["Who can participate?", "Researchers, faculty, graduate students, professionals, and industry representatives interested in engineering, innovation, and technology. Specific requirements will be provided in the call for papers."],
+      ["Will papers and posters be accepted?", "Presentation formats, paper lengths, peer-review processes, and publication policies have not yet been officially established."],
+      ["Will the event be on-site, online, or hybrid?", "The venue and event format are still to be confirmed."],
+      ["Is there a registration fee?", "No fees have been announced. Applicable costs, if any, will be published with the official instructions."],
+    ],
+    contactEyebrow: "07 / CONTACT", contactTitle: "Let's build the next connection.",
+    contactText: "The organizing committee's contact channel will be announced here when available.",
+    contactEmail: "Committee email", contactEmpty: "Not yet available", locationTitle: "Venue & format", locationEmpty: "To be announced", resourcesTitle: "Academic resources", resourcesEmpty: "Call for papers and program forthcoming",
+    footerMessage: "An international scientific conference proposal for 2027.", footerDisclaimer: "Proposed research tracks · Dates, sponsors, and registration not yet confirmed.",
+    backTop: "Back to top", titleVariant: "International conference", copyHint: "Share your preferred combination using the page URL.",
   },
-  {
-    icon: ScanEye,
-    title: "Visión por computadora",
-    text: "Interpretar el mundo visual y transformar imágenes en información útil.",
-    tag: "IMÁGENES · RECONOCIMIENTO",
-  },
-  {
-    icon: Cpu,
-    title: "Innovación aplicada",
-    text: "Conectar la investigación con desafíos de la industria y de nuestra comunidad.",
-    tag: "TECNOLOGÍA · TRANSFERENCIA",
-  },
-  {
-    icon: ShieldCheck,
-    title: "IA responsable",
-    text: "Ética, explicabilidad y uso consciente de los datos al servicio de las personas.",
-    tag: "ÉTICA · IMPACTO SOCIAL",
-  },
-  {
-    icon: GraduationCap,
-    title: "Educación e investigación",
-    text: "Compartir experiencias que fortalezcan la formación de nuevos investigadores.",
-    tag: "APRENDIZAJE · COLABORACIÓN",
-  },
-];
-function DataGlobe() {
-  const points = Array.from({ length: 170 }, (_, i) => {
-    const y = 1 - (i / 169) * 2,
-      r = Math.sqrt(1 - y * y),
-      a = i * 2.399963;
-    return {
-      x: 260 + Math.cos(a) * r * 204,
-      y: 260 + y * 204,
-      z: Math.sin(a) * r,
-    };
-  });
-  return (
-    <div className="globe" aria-hidden="true">
-      <svg viewBox="0 0 520 520">
-        <defs>
-          <radialGradient id="halo">
-            <stop stopColor="#5ea7ab" stopOpacity=".12" />
-            <stop offset="1" stopColor="#5ea7ab" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="260" cy="260" r="250" fill="url(#halo)" />
-        <g className="globe-grid">
-          {points.flatMap((a, i) =>
-            points
-              .slice(i + 1)
-              .map((b, j) =>
-                Math.hypot(a.x - b.x, a.y - b.y) < 58 &&
-                Math.abs(a.z - b.z) < 0.4 ? (
-                  <line
-                    key={`${i}-${j}`}
-                    x1={a.x}
-                    y1={a.y}
-                    x2={b.x}
-                    y2={b.y}
-                    opacity={a.z > 0 ? 0.36 : 0.1}
-                  />
-                ) : null,
-              ),
-          )}
-        </g>
-        {points.map((p, i) => (
-          <circle
-            key={i}
-            cx={p.x}
-            cy={p.y}
-            r={p.z > 0.4 ? 2.8 : 1.6}
-            fill={i % 9 === 0 ? "#e7a273" : "#9cc5ca"}
-            opacity={p.z > 0 ? 0.9 : 0.25}
-          />
-        ))}
-        <ellipse
-          cx="260"
-          cy="260"
-          rx="244"
-          ry="84"
-          fill="none"
-          stroke="#d78450"
-          strokeOpacity=".4"
-          transform="rotate(-26 260 260)"
-        />
-        <circle cx="471" cy="146" r="6" fill="#e49965" />
-      </svg>
-      <div className="globe-label top">CONOCIMIENTO SIN FRONTERAS</div>
-      <div className="globe-label bottom">
-        <span /> DATOS + INTELIGENCIA + IMPACTO
-      </div>
-    </div>
-  );
-}
+};
+
 function App() {
-  const [mobile, setMobile] = useState(false);
-  const [dropdown, setDropdown] = useState<string | null>(null);
-  const [tab, setTab] = useState(0);
+  const conferenceId = "enginex";
+  const palette = "vino";
+  const [lang, setLang] = useState<Language>(() => new URLSearchParams(window.location.search).get("idioma") === "en" ? "en" : "es");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [expanded, setExpanded] = useState<number[]>([0]);
+  const [search, setSearch] = useState("");
+  const [detail, setDetail] = useState(0);
   const [faq, setFaq] = useState<number | null>(0);
-  const [active, setActive] = useState("inicio");
-  const header = useRef<HTMLElement>(null);
+  const conference = conferences[conferenceId];
+  const t = ui[lang];
+  const detailItems = details[lang];
+
   useEffect(() => {
-    const close = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setDropdown(null);
-    };
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setDropdown(null);
-        setMobile(false);
-      }
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", key);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px" },
-    );
-    document
-      .querySelectorAll("main > section[id]")
-      .forEach((x) => observer.observe(x));
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", key);
-      observer.disconnect();
-    };
-  }, []);
-  function go(id: string) {
-    setMobile(false);
-    setDropdown(null);
-    setActive(id);
-  }
-  const navLink = (id: string, label: string) => (
-    <a
-      className={active === id ? "active" : ""}
-      href={`#${id}`}
-      onClick={() => go(id)}
-      aria-current={active === id ? "location" : undefined}
-    >
-      {label}
-    </a>
-  );
+    document.documentElement.lang = lang;
+    document.title = `${conference.short} ${siteConfig.eventYear} | ${conference.official}`;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) description.content = `${conference.short} 2027. ${conference.official}. ${conference.theme[lang]}`;
+    const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (color) color.content = "#330e17";
+    const url = new URL(window.location.href);
+    url.searchParams.delete("marca");
+    url.searchParams.delete("paleta");
+    if (lang === "en") url.searchParams.set("idioma", "en"); else url.searchParams.delete("idioma");
+    window.history.replaceState(null, "", url);
+  }, [conferenceId, conference.short, conference.official, conference.theme, palette, lang]);
+
+  useEffect(() => { setExpanded([0]); setSearch(""); setDetail(0); }, [conferenceId]);
+
+  const filteredTracks = useMemo(() => conference.tracks.map((track, index) => ({ ...track, index })).filter((track) =>
+    `${track.title} ${track.titleEs} ${track.areas.join(" ")}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()),
+  ), [conference.tracks, search]);
+
+  const toggleExpanded = (index: number) => setExpanded((old) => old.includes(index) ? old.filter((i) => i !== index) : [...old, index]);
+  const allExpanded = expanded.length === conference.tracks.length;
+  const navigate = () => setMenuOpen(false);
+
   return (
-    <>
-      <a className="skip" href="#contenido">
-        Saltar al contenido
-      </a>
-      <div className="institutional">
-        <div className="wrap">
-          <span>UNIVERSIDAD AUTÓNOMA DE TAMAULIPAS</span>
-          <a href="https://www.uat.edu.mx/" target="_blank" rel="noreferrer">
-            Portal UAT <ArrowUpRight size={13} />
+    <div className="site" data-palette={palette}>
+      <a href="#principal" className="skip-link">{lang === "es" ? "Saltar al contenido" : "Skip to content"}</a>
+      <div className="topline"><div className="container topline-inner"><span><span className="topline-dot" /> {t.edition}</span><span>RESEARCH <span className="topline-star">✳</span> CONNECTION <span className="topline-star">✳</span> IMPACT</span></div></div>
+      <header className="header">
+        <div className="container header-inner">
+          <a href="#inicio" className="logo" aria-label={`${conference.short} 2027 - ${t.navHome}`} onClick={navigate}>
+            <span className="logo-mark"><Network size={27} strokeWidth={1.9} /></span>
+            <span className="logo-type">{conference.short}<b>2027</b><small>INTERNATIONAL CONFERENCE</small></span>
           </a>
-        </div>
-      </div>
-      <header ref={header}>
-        <div className="nav-wrap">
-          <a
-            className="brand"
-            href="#inicio"
-            onClick={() => go("inicio")}
-            aria-label="ICDIA, inicio"
-          >
-            <span className="brand-icon">
-              <Network size={28} />
-            </span>
-            <span>
-              ICDIA<span className="brand-sub">CONGRESO ACADÉMICO</span>
-            </span>
-          </a>
-          <button
-            className="mobile-toggle"
-            aria-expanded={mobile}
-            aria-controls="navigation"
-            aria-label={mobile ? "Cerrar menú" : "Abrir menú"}
-            onClick={() => setMobile(!mobile)}
-          >
-            {mobile ? <X /> : <Menu />}
-          </button>
-          <nav
-            id="navigation"
-            className={mobile ? "is-open" : ""}
-            aria-label="Navegación principal"
-          >
-            {navLink("inicio", "Inicio")}
-            {navLink("nosotros", "Nosotros")}
-            <div className="dropdown">
-              <button
-                aria-expanded={dropdown === "details"}
-                aria-controls="details-menu"
-                onClick={() =>
-                  setDropdown(dropdown === "details" ? null : "details")
-                }
-              >
-                Detalles del congreso <ChevronDown size={13} />
-              </button>
-              {dropdown === "details" && (
-                <div className="drop-panel" id="details-menu">
-                  {details.map((d, i) => (
-                    <a
-                      key={d[0]}
-                      href="#detalles"
-                      onClick={() => {
-                        setTab(i);
-                        go("detalles");
-                      }}
-                    >
-                      {d[0]}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-            <div className="dropdown">
-              <button
-                aria-expanded={dropdown === "sponsors"}
-                aria-controls="sponsors-menu"
-                onClick={() =>
-                  setDropdown(dropdown === "sponsors" ? null : "sponsors")
-                }
-              >
-                Patrocinadores <ChevronDown size={13} />
-              </button>
-              {dropdown === "sponsors" && (
-                <div className="drop-panel" id="sponsors-menu">
-                  <a
-                    href="#patrocinadores"
-                    onClick={() => go("patrocinadores")}
-                  >
-                    Colaboración institucional
-                  </a>
-                  <a href="#contacto" onClick={() => go("contacto")}>
-                    Ser patrocinador
-                  </a>
-                </div>
-              )}
-            </div>
-            <div className="dropdown">
-              <button
-                aria-expanded={dropdown === "events"}
-                aria-controls="events-menu"
-                onClick={() =>
-                  setDropdown(dropdown === "events" ? null : "events")
-                }
-              >
-                Eventos anteriores <ChevronDown size={13} />
-              </button>
-              {dropdown === "events" && (
-                <div className="drop-panel" id="events-menu">
-                  <a href="#eventos" onClick={() => go("eventos")}>
-                    Memoria del congreso
-                  </a>
-                </div>
-              )}
-            </div>
-            {navLink("registro", "Registro")}
-            {navLink("contacto", "Contacto")}
+          <nav className={menuOpen ? "nav nav-open" : "nav"} id="principal-nav" aria-label="Main navigation">
+            <a onClick={navigate} href="#inicio">{t.navHome}</a>
+            <a onClick={navigate} href="#nosotros">{t.navAbout}</a>
+            <a onClick={navigate} href="#ejes">{t.navTracks}</a>
+            <a onClick={navigate} href="#convocatoria">{lang === "es" ? "Convocatoria" : "Call for Papers"}</a>
+            <a onClick={navigate} href="#detalles">{t.navDetails}</a>
+            <a onClick={navigate} href="#contacto">{t.navContact}</a>
+            <a onClick={navigate} href="#registro" className="nav-cta">{t.navJoin}<ArrowUpRight size={16}/></a>
           </nav>
-          <a
-            className="uat-header"
-            href="https://www.uat.edu.mx/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              src="/uat-blanco.svg"
-              alt="Universidad Autónoma de Tamaulipas"
-            />
-          </a>
+          <button className="language-button" type="button" onClick={() => setLang(lang === "es" ? "en" : "es")} aria-label="Change language">{lang === "es" ? "EN" : "ES"}</button>
+          <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="principal-nav" aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
       </header>
-      <main id="contenido">
+
+      <main id="principal">
         <section className="hero" id="inicio">
-          <div className="wrap hero-inner">
+          <div className="hero-grain" aria-hidden="true" />
+          <div className="container hero-layout">
             <div className="hero-copy">
-              <div className="eyebrow light">
-                <span /> FACULTAD DE INGENIERÍA TAMPICO · UAT
-              </div>
-              <p className="hero-kicker">CONGRESO ICDIA</p>
-              <h1>
-                Los datos nos conectan.
-                <br />
-                <em>
-                  Las ideas nos
-                  <br className="desktop-br" /> transforman.
-                </em>
-              </h1>
-              <p className="hero-description">
-                Un encuentro para explorar la ciencia de datos y la inteligencia
-                artificial. Investigación, aprendizaje y nuevas perspectivas
-                para construir el futuro.
-              </p>
-              <div className="hero-actions">
-                <a
-                  className="button primary"
-                  href="#detalles"
-                  onClick={() => setTab(1)}
-                >
-                  Explora el congreso <ArrowUpRight size={19} />
-                </a>
-                <a className="text-link" href="#nosotros">
-                  Conoce nuestra comunidad <ArrowRight size={17} />
-                </a>
-              </div>
-              <div className="hero-meta">
-                <span>
-                  <CalendarDays size={17} />
-                  {event.date}
-                </span>
-                <span>
-                  <MapPin size={17} />
-                  {event.venue}
-                </span>
-              </div>
+              <span className="hero-eyebrow"><span className="hero-indicator" /> {t.heroEyebrow}</span>
+              <p className="hero-pretitle">{t.heroLabel}</p>
+              <h1>{conference.short}<span className="year">2027<span className="year-dot">.</span></span></h1>
+              <div className="hero-english">{conference.official}</div>
+              <p className="hero-spanish">{conference.spanish}</p>
+              <div className="hero-rule" />
+              <p className="hero-tagline">{lang === "es" ? conference.taglineEs : conference.tagline}</p>
+              <p className="hero-tagline-alt">{lang === "es" ? conference.tagline : conference.taglineEs}</p>
+              <div className="hero-actions"><a className="btn btn-main" href="#convocatoria">Call for Papers<ArrowUpRight size={20}/></a><a className="btn-text" href="#registro">{lang === "es" ? "Registro" : "Registration"}<ArrowRight size={18}/></a></div>
+              <div className="hero-meta"><span><CalendarDays size={17}/><strong>2027</strong> · {siteConfig.date}</span><span><MapPin size={17}/>{siteConfig.venue}</span></div>
             </div>
-            <DataGlobe />
+            <figure className="campus-photo"><img src="/facultad.webp" alt="Facultad de Ingeniería Arturo Narro Siller" width={750} height={500} fetchPriority="high"/><figcaption><strong>Universidad Autónoma de Tamaulipas</strong><span>Facultad de Ingeniería Arturo Narro Siller · Tampico, México</span><small>{lang === "es" ? "Sede propuesta · por confirmar" : "Proposed venue · pending confirmation"}</small></figcaption></figure>
           </div>
-          <div className="hero-bottom wrap">
-            <span>CIENCIA DE DATOS E INTELIGENCIA ARTIFICIAL</span>
-            <a href="#ejes">
-              DESCUBRE LOS EJES TEMÁTICOS <span>↓</span>
-            </a>
-          </div>
+          <div className="container hero-footer"><span>{t.identityLine}</span><a href="#nosotros">SCROLL TO EXPLORE <span>↓</span></a></div>
         </section>
-        <div className="identity-strip">
-          <div className="wrap">
-            <span className="small-label">
-              UNA COMUNIDAD.
-              <br />
-              NUEVAS POSIBILIDADES.
-            </span>
-            <strong>Investigar.</strong>
-            <span className="sep">/</span>
-            <strong>Compartir.</strong>
-            <span className="sep">/</span>
-            <strong>Transformar.</strong>
-            <Network size={30} />
-          </div>
-        </div>
-        <section className="section wrap about" id="nosotros">
-          <div>
-            <p className="eyebrow">01 / NOSOTROS</p>
-            <h2>
-              El conocimiento crece
-              <br />
-              cuando se comparte.
-            </h2>
-            <p className="lead">
-              Somos una comunidad de investigadores de la Facultad de Ingeniería
-              Tampico de la Universidad Autónoma de Tamaulipas.
-            </p>
-            <p>
-              Impulsamos un espacio de encuentro alrededor de la carrera de
-              Ciencia de Datos e Inteligencia Artificial (ICDIA), donde
-              estudiantes, docentes, investigadores y profesionales puedan
-              dialogar, compartir avances y conectar ideas con necesidades
-              reales.
-            </p>
-            <a
-              className="inline-link"
-              href="#detalles"
-              onClick={() => setTab(0)}
-            >
-              Conoce la organización <ArrowUpRight size={18} />
-            </a>
-          </div>
-          <div className="purpose">
-            <article>
-              <span className="number">01</span>
-              <div>
-                <h3>Nuestra misión</h3>
-                <p>
-                  Promover el intercambio de conocimiento científico y
-                  tecnológico en ciencia de datos e inteligencia artificial,
-                  fortaleciendo la formación, la colaboración interdisciplinaria
-                  y el desarrollo de soluciones responsables con impacto en la
-                  sociedad.
-                </p>
-              </div>
-            </article>
-            <article>
-              <span className="number">02</span>
-              <div>
-                <h3>Nuestra visión</h3>
-                <p>
-                  Consolidar al Congreso ICDIA como un referente académico de
-                  encuentro y colaboración, que vincule el talento universitario
-                  con los desafíos de la región y contribuya a una comunidad
-                  científica innovadora, ética e incluyente.
-                </p>
-              </div>
-            </article>
-            <span className="purpose-note">
-              Ciencia con propósito. Innovación con sentido humano.
-            </span>
-          </div>
-        </section>
-        <section className="topics section" id="ejes">
-          <div className="wrap">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">02 / EJES TEMÁTICOS</p>
-                <h2>
-                  Distintas miradas.
-                  <br />
-                  Un futuro compartido.
-                </h2>
-              </div>
-              <p>
-                Seis líneas de encuentro propuestas para conectar el
-                conocimiento con las preguntas de nuestro tiempo.
-              </p>
-            </div>
-            <div className="topic-grid">
-              {topics.map((t, i) => (
-                <article className="topic-card" key={t.title}>
-                  <div className="topic-top">
-                    <t.icon size={29} strokeWidth={1.3} />
-                    <span>0{i + 1}</span>
-                  </div>
-                  <h3>{t.title}</h3>
-                  <p>{t.text}</p>
-                  <span className="topic-tag">{t.tag}</span>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="section wrap" id="detalles">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">03 / EL CONGRESO</p>
-              <h2>
-                Tu próximo punto
-                <br />
-                de encuentro.
-              </h2>
-            </div>
-            <p>
-              Conoce la organización y las oportunidades de participación. Aquí
-              encontrarás las actualizaciones del congreso.
-            </p>
-          </div>
-          <div className="detail-layout">
-            <div className="detail-tabs" aria-label="Información del congreso">
-              {details.map((d, i) => (
-                <button
-                  key={d[0]}
-                  onClick={() => setTab(i)}
-                  aria-pressed={tab === i}
-                  className={tab === i ? "selected" : ""}
-                >
-                  <span>{d[0]}</span>
-                  <ArrowUpRight size={17} />
-                </button>
-              ))}
-            </div>
-            <article className="detail-panel" aria-live="polite">
-              <span className="status">
-                <span /> INFORMACIÓN EN PREPARACIÓN
-              </span>
-              <Network
-                className="detail-watermark"
-                size={150}
-                strokeWidth={0.6}
-              />
-              <p className="small-label">{details[tab][0]}</p>
-              <h3>{details[tab][1]}</h3>
-              <p>{details[tab][2]}</p>
-              <div className="detail-foot">
-                <span>Comité organizador · Congreso ICDIA</span>
-                <a href="#contacto" aria-label="Ir a contacto">
-                  <ArrowUpRight size={22} />
-                </a>
-              </div>
-            </article>
-          </div>
-          <div className="program-bar">
-            <div>
-              <CalendarDays size={24} />
-              <div>
-                <strong>Una agenda para aprender y conectar</strong>
-                <p>
-                  Conferencias, talleres y presentación de investigaciones.
-                  Programa por confirmar.
-                </p>
-              </div>
-            </div>
-            {event.programUrl ? (
-              <a
-                className="inline-link"
-                href={event.programUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Consultar programa <ArrowUpRight size={18} />
-              </a>
-            ) : (
-              <span className="pill">PRÓXIMAMENTE</span>
-            )}
-          </div>
-        </section>
-        <section className="collaboration section" id="patrocinadores">
-          <div className="wrap">
-            <p className="eyebrow">04 / VINCULACIÓN Y PATROCINADORES</p>
-            <div className="section-heading">
-              <h2>
-                El futuro se construye
-                <br />
-                en colaboración.
-              </h2>
-              <p>
-                La colaboración entre academia, organizaciones e industria abre
-                nuevas oportunidades para el conocimiento.
-              </p>
-            </div>
-            <div className="partner-row">
-              <div className="institution-card">
-                <img
-                  src="/uat-blanco.svg"
-                  alt="Universidad Autónoma de Tamaulipas"
-                />
-                <span>COMUNIDAD ORGANIZADORA</span>
-              </div>
-              <div className="faculty-card">
-                <GraduationCap size={32} />
-                <h3>
-                  Facultad de Ingeniería
-                  <br />
-                  Tampico
-                </h3>
-                <span>UNIVERSIDAD AUTÓNOMA DE TAMAULIPAS</span>
-              </div>
-              <div className="partner-invite">
-                <h3>Conecta con el talento.</h3>
-                <p>
-                  Patrocinadores por anunciar. Las propuestas de colaboración
-                  serán atendidas por el comité al habilitarse el contacto
-                  oficial.
-                </p>
-                <a className="inline-link" href="#contacto">
-                  Colabora con el congreso <ArrowUpRight size={18} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="section wrap past" id="eventos">
-          <div>
-            <p className="eyebrow">05 / EVENTOS ANTERIORES</p>
-            <h2>
-              Conocimiento que
-              <br />
-              deja huella.
-            </h2>
-          </div>
-          <div className="archive">
-            <span className="archive-icon">
-              <Network size={30} />
-            </span>
-            <div>
-              <h3>Memoria académica</h3>
-              <p>
-                Este espacio reunirá las memorias, programas y experiencias de
-                las ediciones del congreso. Aún no hay un archivo de eventos
-                publicado.
-              </p>
-              <span className="small-label">ARCHIVO POR PUBLICAR</span>
-            </div>
-          </div>
-        </section>
-        <section className="registration" id="registro">
-          <div className="wrap registration-inner">
-            <div>
-              <p className="eyebrow light">06 / REGISTRO</p>
-              <h2>
-                Tu próxima gran idea
-                <br />
-                puede empezar aquí.
-              </h2>
-              <p>
-                Forma parte del encuentro entre datos, inteligencia artificial y
-                comunidad.
-              </p>
-            </div>
-            <div className="registration-card">
-              <span className="status">
-                <span />{" "}
-                {event.registrationUrl
-                  ? "REGISTRO DISPONIBLE"
-                  : "REGISTRO PRÓXIMAMENTE"}
-              </span>
-              <h3>Nos dará gusto encontrarte.</h3>
-              <p>
-                {event.registrationUrl
-                  ? "Consulta las modalidades y completa tu inscripción en el formulario oficial."
-                  : "Las fechas, modalidades, cupos y posibles cuotas se publicarán junto con la convocatoria oficial."}
-              </p>
-              {event.registrationUrl ? (
-                <a
-                  className="button primary"
-                  href={event.registrationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Ir al registro oficial <ArrowUpRight size={18} />
-                </a>
-              ) : (
-                <a
-                  className="button primary"
-                  href="#detalles"
-                  onClick={() => setTab(3)}
-                >
-                  Consultar fechas <ArrowUpRight size={18} />
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
-        <section className="section wrap faq">
-          <div>
-            <p className="eyebrow">ANTES DE PARTICIPAR</p>
-            <h2>
-              Resolvemos
-              <br />
-              tus primeras dudas.
-            </h2>
-          </div>
-          <div>
-            {[
-              [
-                "¿A quién está dirigido el congreso?",
-                "A estudiantes, docentes, investigadores y profesionales interesados en la ciencia de datos, la inteligencia artificial y sus aplicaciones. Los requisitos de cada modalidad se indicarán en la convocatoria.",
-              ],
-              [
-                "¿El evento será presencial o en línea?",
-                "La modalidad y sede aún están por confirmar. Se anunciarán en la sección Detalles del congreso.",
-              ],
-              [
-                "¿Cómo puedo presentar un trabajo?",
-                "Espera la convocatoria oficial: ahí se publicarán las líneas temáticas, los formatos de envío, los criterios de evaluación y las fechas límite.",
-              ],
-              [
-                "¿El registro tiene costo?",
-                "Las posibles cuotas y condiciones de participación no se han definido. Se publicarán antes de abrir el registro.",
-              ],
-            ].map(([q, a], i) => (
-              <article className="faq-item" key={q}>
-                <h3>
-                  <button
-                    onClick={() => setFaq(faq === i ? null : i)}
-                    aria-expanded={faq === i}
-                    aria-controls={`faq-${i}`}
-                  >
-                    {q}
-                    {faq === i ? <Minus size={18} /> : <Plus size={18} />}
-                  </button>
-                </h3>
-                <div id={`faq-${i}`} hidden={faq !== i}>
-                  <p>{a}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className="contact section" id="contacto">
-          <div className="wrap">
-            <div>
-              <p className="eyebrow">07 / CONTACTO</p>
-              <h2>
-                Las buenas conversaciones
-                <br />
-                abren nuevas posibilidades.
-              </h2>
-              <p>Acércate a la comunidad organizadora del Congreso ICDIA.</p>
-            </div>
-            <div className="contact-grid">
-              <article>
-                <MapPin size={23} />
-                <h3>Comunidad organizadora</h3>
-                <p>
-                  Investigadores de la Facultad de Ingeniería Tampico
-                  <br />
-                  Universidad Autónoma de Tamaulipas
-                </p>
-                <span>La sede del evento se anunciará por separado.</span>
-              </article>
-              <article>
-                <Mail size={23} />
-                <h3>Contacto del congreso</h3>
-                {event.contactEmail ? (
-                  <a
-                    className="inline-link"
-                    href={`mailto:${event.contactEmail}`}
-                  >
-                    {event.contactEmail} <ArrowUpRight size={17} />
-                  </a>
-                ) : (
-                  <p>
-                    El correo del comité organizador se publicará próximamente.
-                  </p>
-                )}
-                <span>Información para participantes y colaboradores.</span>
-              </article>
-              <a
-                className="portal-card"
-                href="https://www.uat.edu.mx/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>CONOCE NUESTRA UNIVERSIDAD</span>
-                <strong>
-                  Universidad Autónoma
-                  <br />
-                  de Tamaulipas
-                </strong>
-                <span>
-                  Visitar portal institucional <MoveUpRight size={20} />
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
+        <div className="statement-strip"><div className="container statement-inner"><span>RESEARCH</span><span className="asterisk">✳</span><span>INNOVATION</span><span className="asterisk">✳</span><span>ENGINEERING</span><span className="asterisk">✳</span><span>FUTURE</span></div></div>
+
+        <section className="section about" id="nosotros"><div className="container">
+          <div className="section-head about-head"><div><p className="eyebrow">{t.aboutEyebrow}</p><h2>{t.aboutTitle}</h2></div><div className="section-aside"><span className="monogram">{conference.short.slice(0, 1)}<span>✳</span></span><p>INTERNATIONAL / MULTIDISCIPLINARY / 2027</p></div></div>
+          <div className="about-grid"><div className="about-description"><p className="eyebrow">{t.purpose}</p><p className="about-text">{conference.about[lang]}</p><a className="text-action" href="#ejes">{t.discover}<MoveUpRight size={19}/></a></div><div className="purpose-stack">
+            <article className="purpose-card"><div className="purpose-number">01</div><div><h3>{t.mission}</h3><p>{conference.mission[lang]}</p></div></article>
+            <article className="purpose-card"><div className="purpose-number">02</div><div><h3>{t.vision}</h3><p>{conference.vision[lang]}</p></div></article>
+            <article className="purpose-card"><div className="purpose-number">03</div><div><h3>{t.objective}</h3><p>{conference.objective[lang]}</p></div></article>
+          </div></div>
+        </div></section>
+
+        <section className="theme-banner"><div className="container theme-inner"><div><span className="eyebrow light">{t.themeLabel}</span><h2>{conference.theme[lang]}</h2><p>{t.themeAside}</p></div><div className="theme-ornament" aria-hidden="true"><Orbit size={190} strokeWidth={.7}/><span>2027</span></div></div></section>
+
+        <section className="section values"><div className="container values-layout"><div><p className="eyebrow">{t.valuesEyebrow}</p><h2>{t.valuesTitle}</h2></div><div className="values-list">{conference.values.map((value, i) => <div className="value-item" key={value.en}><span>{String(i + 1).padStart(2, "0")}</span><strong>{value[lang]}</strong><ArrowUpRight size={18}/></div>)}</div></div></section>
+
+        <section className="section tracks-section" id="ejes"><div className="container">
+          <div className="section-head"><div><p className="eyebrow">{t.tracksEyebrow}</p><h2>{t.tracksTitle}</h2></div><p className="section-desc">{t.tracksSub}</p></div>
+          <div className="track-toolbar"><div className="track-count"><strong>{String(conference.tracks.length).padStart(2, "0")}</strong><span>{t.tracksWord}<small>{conference.tracks.length * 8} {t.areasWord}</small></span></div><label className="track-search"><Search size={19}/><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder}/>{search && <button type="button" aria-label="Clear search" onClick={() => setSearch("")}><X size={16}/></button>}</label><button className="expand-all" type="button" onClick={() => setExpanded(allExpanded ? [] : conference.tracks.map((_, i) => i))}>{allExpanded ? t.collapseTracks : t.allTracks} <ChevronDown size={17}/></button></div>
+          <div className="track-grid">{filteredTracks.map((track) => { const Icon = icons[track.index % icons.length]; const isExpanded = expanded.includes(track.index); return <article className="track-card" key={`${conferenceId}-${track.index}`}><div className="track-card-top"><div className="track-icon"><Icon size={28} strokeWidth={1.55}/></div><span>TRACK {String(track.index + 1).padStart(2, "0")}</span></div><h3>{lang === "es" ? track.titleEs : track.title}</h3><p className="track-subtitle">{lang === "es" ? track.title : track.titleEs}</p><div className="track-areas"><ul>{(isExpanded ? track.areas : track.areas.slice(0, 4)).map((area) => <li key={area}>{area}</li>)}</ul></div><button className="track-expand" type="button" aria-expanded={isExpanded} onClick={() => toggleExpanded(track.index)}><span>{isExpanded ? t.showLess : t.showMore}</span>{isExpanded ? <ChevronUp size={17}/> : <Plus size={17}/>}</button></article>; })}</div>
+          {filteredTracks.length === 0 && <div className="no-results"><Search size={32}/><p>{t.noResults}</p></div>}
+        </div></section>
+
+        <section className="section call-section" id="convocatoria"><div className="container"><p className="eyebrow">CALL FOR PAPERS / 2027</p><div className="section-head"><h2>{lang === "es" ? "Convocatoria de trabajos científicos" : "Call for Papers"}</h2><p className="section-desc">{lang === "es" ? "Invitamos a investigadores, docentes, profesionales y estudiantes de posgrado a preparar contribuciones originales en las diez líneas temáticas de ENGINEX." : "Researchers, academics, professionals and graduate students are invited to prepare original contributions across the ten ENGINEX research tracks."}</p></div><div className="call-grid">{(lang === "es" ? [["01", "Prepara tu contribución", "Selecciona una línea temática. Prepara el título, resumen, palabras clave, autores, afiliaciones y manuscrito original."], ["02", "Consulta los lineamientos", "La plantilla, idioma, extensión, formatos de presentación y criterios de revisión se publicarán en la convocatoria definitiva."], ["03", "Envía tu trabajo", "Cuando se habilite la plataforma, registra tus datos y carga el documento según las instrucciones oficiales. Espera la notificación del comité."]] : [["01", "Prepare your contribution", "Choose a research track and prepare the title, abstract, keywords, authors, affiliations and original manuscript."], ["02", "Check author guidelines", "The template, language, length, presentation formats and review criteria will be published in the final call."], ["03", "Submit your work", "Once the submission platform opens, enter your details and upload your manuscript following the official instructions. Await the committee decision."]]).map(([n,h,d]) => <article key={n}><span>{n}</span><h3>{h}</h3><p>{d}</p></article>)}</div><p className="call-note">{lang === "es" ? "Guía preliminar. Recepción de trabajos, fechas y publicación de memorias aún por confirmar." : "Preliminary guidance. Submissions, deadlines and proceedings are pending confirmation."}</p><a className="text-action" href="#registro">{lang === "es" ? "Cómo registrarse" : "How to register"}<ArrowUpRight size={18}/></a></div></section>
+        <section className="section details-section" id="detalles"><div className="container"><div className="section-head"><div><p className="eyebrow">{t.detailsEyebrow}</p><h2>{t.detailsTitle}</h2></div><p className="section-desc">{t.detailsSub}</p></div><div className="details-layout"><div className="details-tabs" role="tablist" aria-label={t.navDetails}>{detailItems.map((item, i) => <button key={i} type="button" role="tab" aria-selected={detail === i} aria-controls="detail-content" className={detail === i ? "active" : ""} onClick={() => setDetail(i)}><span>0{i + 1}</span>{item.name}<ArrowUpRight size={17}/></button>)}</div><div id="detail-content" className="details-panel" role="tabpanel"><div className="panel-top"><span className="detail-status"><span/> {t.pending}</span><ClipboardList size={45} strokeWidth={1.2}/></div><span className="panel-index">{String(detail + 1).padStart(2, "0")} / 05</span><h3>{detailItems[detail].heading}</h3><p>{detailItems[detail].text}</p><div className="panel-bottom"><span>{t.infoNote}</span><ArrowUpRight size={21}/></div></div></div><div className="program-row"><div><BookOpen size={26}/><div><h3>{t.program}</h3><p>{t.programText}</p></div></div>{siteConfig.programUrl ? <a href={siteConfig.programUrl} target="_blank" rel="noreferrer" className="text-action">{t.programCTA}<ArrowUpRight size={18}/></a> : <span className="forthcoming">{t.pending}</span>}</div></div></section>
+
+        <section className="section community-section"><div className="container"><p className="eyebrow">{t.communityEyebrow}</p><div className="section-head"><h2>{t.communityTitle}</h2><p className="section-desc">{t.communityText}</p></div><div className="community-grid"><div><Microscope size={38}/><span>01 / ACADEMIA</span><h3>{t.community1}</h3></div><div><Factory size={38}/><span>02 / INDUSTRY</span><h3>{t.community2}</h3></div><div><Globe2 size={38}/><span>03 / GLOBAL</span><h3>{t.community3}</h3></div></div><p className="partners-note"><ShieldCheck size={17}/>{t.partners}</p></div></section>
+
+        <section className="registration" id="registro"><div className="container registration-layout"><div><p className="eyebrow light">{t.registerEyebrow}</p><h2>{t.registerTitle}</h2><p>{t.registerText}</p><div className="registration-watermark" aria-hidden="true">2027</div></div><div className="registration-box"><span className="detail-status"><span/>{siteConfig.registrationUrl ? t.registerAvailable : t.registerPending}</span><h3>{t.registerCardTitle}</h3><p>{t.registerCardText}</p><ol className="registration-steps">{(lang === "es" ? ["Elige tu modalidad: autor o asistente, según la convocatoria.", "Completa tus datos personales, académicos y de contacto en el formulario oficial cuando se habilite.", "Si eres autor, vincula tu trabajo y sigue las instrucciones de aceptación.", "Realiza el pago únicamente si se anuncia una cuota oficial y conserva tu confirmación."] : ["Choose your participation type: author or attendee, according to the call.", "Enter your personal, academic and contact details in the official form once available.", "Authors should link their submission and follow acceptance instructions.", "Pay only if an official fee is announced and keep your confirmation."]).map(step => <li key={step}>{step}</li>)}</ol>{siteConfig.registrationUrl ? <a className="btn btn-main" href={siteConfig.registrationUrl} target="_blank" rel="noreferrer">{t.registerButton}<ArrowUpRight size={18}/></a> : <a className="btn btn-main" href="#convocatoria">{t.registerPendingButton}<ArrowUpRight size={18}/></a>}</div></div></section>
+
+        <section className="section faq-section"><div className="container faq-layout"><div><p className="eyebrow">{t.faqEyebrow}</p><h2>{t.faqTitle}</h2><p className="faq-help">{conference.short} · 2027</p></div><div className="faq-list">{t.faq.map(([question, answer], i) => <article className="faq-item" key={question}><button type="button" aria-expanded={faq === i} onClick={() => setFaq(faq === i ? null : i)}><span>{question}</span>{faq === i ? <ChevronUp size={20}/> : <Plus size={20}/>}</button>{faq === i && <p>{answer}</p>}</article>)}</div></div></section>
+
+        <section className="section contact-section" id="contacto"><div className="container"><div className="section-head"><div><p className="eyebrow">{t.contactEyebrow}</p><h2>{t.contactTitle}</h2><p className="contact-intro">{t.contactText}</p></div><div className="contact-mark"><Waves size={82} strokeWidth={.9}/></div></div><div className="contact-grid"><article><Mail size={27}/><h3>{t.contactEmail}</h3>{siteConfig.contactEmail ? <a className="text-action" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}<ArrowUpRight size={16}/></a> : <p>{t.contactEmpty}</p>}</article><article><MapPin size={27}/><h3>{t.locationTitle}</h3><p>{t.locationEmpty}</p></article><article><CalendarDays size={27}/><h3>{t.resourcesTitle}</h3><p>{t.resourcesEmpty}</p></article></div></div></section>
       </main>
-      <footer>
-        <div className="wrap footer-main">
-          <a className="brand" href="#inicio">
-            <Network size={30} />
-            <span>
-              ICDIA
-              <span className="brand-sub">
-                CIENCIA DE DATOS E INTELIGENCIA ARTIFICIAL
-              </span>
-            </span>
-          </a>
-          <p>
-            Investigación que conecta.
-            <br />
-            Conocimiento que transforma.
-          </p>
-          <a href="#inicio" className="back-top">
-            Volver al inicio ↑
-          </a>
-        </div>
-        <div className="wrap footer-bottom">
-          <span>
-            © {new Date().getFullYear()} Congreso ICDIA · Facultad de Ingeniería
-            Tampico, UAT
-          </span>
-          <span>Información del evento sujeta a confirmación.</span>
-        </div>
-      </footer>
-    </>
+      <footer><div className="container footer-top"><div><div className="footer-brand"><span className="footer-mark"><CircuitBoard size={27}/></span><strong>{conference.short}<span>2027</span></strong></div><p>{t.footerMessage}</p></div><div className="footer-links"><a href="#nosotros">{t.navAbout}</a><a href="#ejes">{t.navTracks}</a><a href="#convocatoria">Call for Papers</a><a href="#registro">{t.navJoin}</a></div><a href="#inicio" className="to-top">{t.backTop}<ArrowUpRight size={18}/></a></div><div className="container footer-bottom"><span>© {siteConfig.eventYear} {conference.short} · {t.titleVariant}</span><span>{t.footerDisclaimer}</span></div></footer>
+    </div>
   );
 }
 export default App;
