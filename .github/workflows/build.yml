@@ -1,0 +1,26 @@
+name: ASP.NET Core build
+on:
+  push:
+    branches: [aspnet, main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore Enginex.csproj
+      - run: dotnet build Enginex.csproj -c Release --no-restore
+      - name: Smoke test HTTP routes
+        shell: bash
+        run: |
+          dotnet run --project Enginex.csproj -c Release --no-build --no-launch-profile --urls http://127.0.0.1:5080 > /tmp/enginex.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/enginex.log' EXIT
+          curl --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:5080/health
+          for route in / /about/ /research-tracks/ /call-for-papers/ /conference/ /contact/ /participate/; do
+            curl -fsS "http://127.0.0.1:5080${route}" | grep -F '<html lang="es">'
+            curl -fsS "http://127.0.0.1:5080${route}?idioma=en" | grep -F '<html lang="en">'
+          done

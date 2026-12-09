@@ -1,0 +1,5 @@
+@page "/call-for-papers"
+@model ConferencePage
+<section class="section call-section" id="convocatoria"><div class="container"><p class="eyebrow">CALL FOR PAPERS / 2027</p><div class="section-head"><h2>@Model.L("Convocatoria de trabajos científicos","Call for Papers")</h2><p class="section-desc">@Model.L("Invitamos a investigadores, docentes, profesionales y estudiantes de posgrado a preparar contribuciones originales en las diez líneas temáticas de ENGINEX.","Researchers, academics, professionals and graduate students are invited to prepare original contributions across the ten ENGINEX research tracks.")</p></div><div class="call-grid">
+@foreach(var item in Model.Calls) { <article><span>@item[0].GetString()</span><h3>@item[1].GetString()</h3><p>@item[2].GetString()</p></article> }
+</div><p class="call-note">@Model.L("Guía preliminar. Recepción de trabajos, fechas y publicación de memorias aún por confirmar.","Preliminary guidance. Submissions, deadlines and proceedings are pending confirmation.")</p><a class="text-action" href="@Model.Link("/participate/")">@Model.L("Cómo registrarse","How to register") @Model.Icon("ArrowUpRight",18)</a></div></section>

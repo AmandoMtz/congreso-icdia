@@ -1,0 +1,10 @@
+@page "/participate"
+@model ConferencePage
+<section class="registration" id="registro"><div class="container registration-layout"><div><p class="eyebrow light">@Model.T("registerEyebrow")</p><h2>@Model.T("registerTitle")</h2><p>@Model.T("registerText")</p><div class="registration-watermark" aria-hidden="true">2027</div></div><div class="registration-box"><span class="detail-status"><span></span>@Model.T(string.IsNullOrWhiteSpace(Model.Config.RegistrationUrl) ? "registerPending" : "registerAvailable")</span><h3>@Model.T("registerCardTitle")</h3><p>@Model.T("registerCardText")</p><ol class="registration-steps">
+@foreach(var step in Model.Steps) { <li>@step.GetString()</li> }
+</ol>
+@if(!string.IsNullOrWhiteSpace(Model.Config.RegistrationUrl)) { <a class="btn btn-main" href="@Model.Config.RegistrationUrl" target="_blank" rel="noopener noreferrer">@Model.T("registerButton") @Model.Icon("ArrowUpRight",18)</a> } else { <a class="btn btn-main" href="@Model.Link("/call-for-papers/")">@Model.T("registerPendingButton") @Model.Icon("ArrowUpRight",18)</a> }
+</div></div></section>
+<section class="section faq-section"><div class="container faq-layout"><div><p class="eyebrow">@Model.T("faqEyebrow")</p><h2>@Model.T("faqTitle")</h2><p class="faq-help">ENGINEX · 2027</p></div><div class="faq-list">
+@for(var i=0;i<Model.Faq.Length;i++) { <article class="faq-item"><button type="button" aria-expanded="@(i==0 ? "true" : "false")" aria-controls="faq-@i"><span>@Model.Faq[i][0].GetString()</span><span data-icon-open hidden="@(i!=0)">@Model.Icon("ChevronUp",20)</span><span data-icon-closed hidden="@(i==0)">@Model.Icon("Plus",20)</span></button><p id="faq-@i" hidden="@(i!=0)">@Model.Faq[i][1].GetString()</p></article> }
+</div></div></section>

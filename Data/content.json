@@ -1,0 +1,513 @@
+{
+  "conference": {
+    "short": "ENGINEX",
+    "official": "International Conference on Engineering Research and Next-Generation Technologies",
+    "spanish": "Conferencia Internacional de Investigación en Ingeniería y Tecnologías de Nueva Generación",
+    "tagline": "Advancing Engineering Beyond Boundaries.",
+    "taglineEs": "Impulsando la ingeniería más allá de las fronteras.",
+    "theme": {
+      "en": "Exploring New Frontiers in Engineering and Intelligent Technologies.",
+      "es": "Explorando nuevas fronteras en ingeniería y tecnologías inteligentes."
+    },
+    "about": {
+      "en": "ENGINEX is an international multidisciplinary scientific conference focused on advancing engineering research, emerging technologies, and the convergence of engineering disciplines. The conference brings together researchers, academics, engineers, industry specialists, and graduate students to present original scientific contributions, exchange knowledge, and explore new frontiers in engineering and technological development. ENGINEX aims to foster scientific excellence, interdisciplinary research, and international collaboration through the development of innovative methodologies, computational models, advanced technologies, and engineering solutions addressing complex global challenges.",
+      "es": "ENGINEX es una conferencia científica internacional y multidisciplinaria enfocada en impulsar la investigación en ingeniería, las tecnologías emergentes y la convergencia de distintas disciplinas. Reúne a investigadores, académicos, ingenieros, especialistas de la industria y estudiantes de posgrado para presentar contribuciones científicas originales, intercambiar conocimientos y explorar nuevas fronteras en ingeniería y desarrollo tecnológico. ENGINEX promueve la excelencia científica, la investigación interdisciplinaria y la colaboración internacional mediante metodologías innovadoras, modelos computacionales, tecnologías avanzadas y soluciones de ingeniería para desafíos globales complejos."
+    },
+    "mission": {
+      "en": "To advance the generation, dissemination, and international exchange of scientific and technological knowledge through the convergence of engineering disciplines, fostering research, academic collaboration, and the development of emerging technologies to address complex challenges of the present and future.",
+      "es": "Impulsar la generación, difusión y el intercambio internacional de conocimiento científico y tecnológico mediante la convergencia de disciplinas de ingeniería, fomentando la investigación, la colaboración académica y el desarrollo de tecnologías emergentes para afrontar desafíos complejos del presente y del futuro."
+    },
+    "vision": {
+      "en": "To become an internationally recognized reference in engineering research and innovation, distinguished by its scientific excellence, its capacity to integrate multiple disciplines, and its contribution to knowledge generation and the development of next-generation technologies with scientific, technological, and societal impact.",
+      "es": "Convertirse en un referente internacional de investigación e innovación en ingeniería, distinguido por su excelencia científica, su capacidad para integrar múltiples disciplinas y su contribución a la generación de conocimiento y al desarrollo de tecnologías de nueva generación con impacto científico, tecnológico y social."
+    },
+    "objective": {
+      "en": "To establish an international scientific platform for the presentation, discussion, and dissemination of original engineering research, advanced methodologies, and emerging technologies, promoting interdisciplinary collaboration and scientific advancement.",
+      "es": "Establecer una plataforma científica internacional para la presentación, discusión y difusión de investigaciones originales en ingeniería, metodologías avanzadas y tecnologías emergentes, promoviendo la colaboración interdisciplinaria y el avance científico."
+    },
+    "values": [
+      {
+        "en": "Scientific excellence",
+        "es": "Excelencia científica"
+      },
+      {
+        "en": "Research integrity and reproducibility",
+        "es": "Integridad y reproducibilidad de la investigación"
+      },
+      {
+        "en": "Technological advancement",
+        "es": "Avance tecnológico"
+      },
+      {
+        "en": "Interdisciplinary convergence",
+        "es": "Convergencia interdisciplinaria"
+      },
+      {
+        "en": "Critical thinking and scientific exploration",
+        "es": "Pensamiento crítico y exploración científica"
+      },
+      {
+        "en": "International scientific cooperation",
+        "es": "Cooperación científica internacional"
+      },
+      {
+        "en": "Responsible engineering and sustainability",
+        "es": "Ingeniería responsable y sostenibilidad"
+      }
+    ],
+    "tracks": [
+      {
+        "title": "Artificial Intelligence and Computational Intelligence",
+        "titleEs": "Inteligencia artificial e inteligencia computacional",
+        "areas": [
+          "Machine Learning and Deep Learning",
+          "Explainable Artificial Intelligence (XAI)",
+          "Evolutionary Computation",
+          "Swarm Intelligence",
+          "Metaheuristic Optimization",
+          "Generative Artificial Intelligence",
+          "Hybrid Intelligent Systems",
+          "Artificial General Intelligence Research"
+        ]
+      },
+      {
+        "title": "Computer Science and Advanced Computing",
+        "titleEs": "Ciencias de la computación y cómputo avanzado",
+        "areas": [
+          "High-Performance Computing",
+          "Distributed Computing",
+          "Quantum Computing",
+          "Knowledge Graphs and Semantic Web",
+          "Computational Modeling",
+          "Advanced Algorithms and Data Structures",
+          "Human–Computer Interaction",
+          "Cybersecurity and Privacy"
+        ]
+      },
+      {
+        "title": "Mathematical Modeling, Simulation and Optimization",
+        "titleEs": "Modelado matemático, simulación y optimización",
+        "areas": [
+          "Mathematical and Computational Modeling",
+          "Multiobjective Optimization",
+          "Numerical Methods",
+          "Stochastic Systems",
+          "Discrete-Event Simulation",
+          "Complex Systems",
+          "Operations Research",
+          "Digital Twin Technologies"
+        ]
+      },
+      {
+        "title": "Advanced Industrial and Manufacturing Engineering",
+        "titleEs": "Ingeniería industrial y de manufactura avanzada",
+        "areas": [
+          "Intelligent Manufacturing Systems",
+          "Industrial Digital Twins",
+          "Predictive Maintenance",
+          "Advanced Production Systems",
+          "Industrial Artificial Intelligence",
+          "Reliability Engineering",
+          "Advanced Robotics",
+          "Autonomous Manufacturing"
+        ]
+      },
+      {
+        "title": "Civil Engineering and Intelligent Infrastructure",
+        "titleEs": "Ingeniería civil e infraestructura inteligente",
+        "areas": [
+          "Computational Structural Engineering",
+          "Structural Health Monitoring",
+          "Advanced Construction Technologies",
+          "Intelligent Transportation Systems",
+          "Smart and Resilient Infrastructure",
+          "Geospatial Intelligence",
+          "Infrastructure Digital Twins",
+          "Computational Mechanics"
+        ]
+      },
+      {
+        "title": "Next-Generation Robotics and Autonomous Systems",
+        "titleEs": "Robótica de nueva generación y sistemas autónomos",
+        "areas": [
+          "Autonomous Robotics",
+          "Multi-Agent Systems",
+          "Swarm Robotics",
+          "Advanced Control Theory",
+          "Unmanned Aerial Vehicles",
+          "Intelligent Cyber-Physical Systems",
+          "Human–Robot Collaboration",
+          "Autonomous Navigation"
+        ]
+      },
+      {
+        "title": "Advanced Materials and Emerging Engineering Technologies",
+        "titleEs": "Materiales avanzados y tecnologías emergentes",
+        "areas": [
+          "Nanomaterials and Nanotechnology",
+          "Computational Materials Science",
+          "Smart and Functional Materials",
+          "Advanced Composite Materials",
+          "Additive Manufacturing",
+          "Materials Informatics",
+          "Micro- and Nanofabrication",
+          "Advanced Sensing Technologies"
+        ]
+      },
+      {
+        "title": "Energy Systems and Sustainable Engineering",
+        "titleEs": "Sistemas energéticos e ingeniería sostenible",
+        "areas": [
+          "Intelligent Energy Systems",
+          "Smart Grids",
+          "Renewable Energy Optimization",
+          "Environmental Modeling",
+          "Climate Informatics",
+          "Advanced Energy Storage",
+          "Sustainable Process Engineering",
+          "Water Resource Modeling"
+        ]
+      },
+      {
+        "title": "Biomedical Engineering and Computational Health",
+        "titleEs": "Ingeniería biomédica y salud computacional",
+        "areas": [
+          "Biomedical Signal Processing",
+          "Medical Artificial Intelligence",
+          "Computational Health Sciences",
+          "Computational Psychometrics",
+          "Bioinformatics",
+          "Digital Health Systems",
+          "Medical Imaging",
+          "Intelligent Assistive Technologies"
+        ]
+      },
+      {
+        "title": "Interdisciplinary Engineering and Frontier Technologies",
+        "titleEs": "Ingeniería interdisciplinaria y tecnologías de frontera",
+        "areas": [
+          "Engineering Applications of Emerging Technologies",
+          "Extended Reality (AR/VR/MR)",
+          "Computational Social Science",
+          "Agricultural Intelligence",
+          "Precision Agriculture and Digital Twins",
+          "Engineering Education Research",
+          "Technology Convergence",
+          "Engineering Applications of Complex Systems"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "es": {
+      "edition": "PROPUESTA ACADÉMICA INTERNACIONAL · 2027",
+      "identity": "Explorador de identidad",
+      "previewHint": "Compara las dos propuestas en vivo",
+      "conference": "Nombre del congreso",
+      "palette": "Paleta de colores",
+      "language": "Idioma",
+      "navHome": "Inicio",
+      "navAbout": "Nosotros",
+      "navTracks": "Líneas temáticas",
+      "navDetails": "El congreso",
+      "navContact": "Contacto",
+      "navJoin": "Participar",
+      "heroEyebrow": "CONFERENCIA INTERNACIONAL · EDICIÓN 2027",
+      "heroLabel": "INVESTIGACIÓN · INGENIERÍA · TECNOLOGÍA",
+      "heroDescription": "Un punto de encuentro para la ciencia, las ideas que transforman y las tecnologías que definen el futuro.",
+      "discover": "Explorar áreas de investigación",
+      "know": "Conoce el congreso",
+      "status": "PROGRAMA EN PREPARACIÓN",
+      "dateLabel": "Fecha",
+      "venueLabel": "Sede",
+      "identityLine": "INVESTIGACIÓN GLOBAL / IMPACTO REAL",
+      "aboutEyebrow": "01 / ACERCA DE LA CONFERENCIA",
+      "aboutTitle": "Ideas que trascienden. Conocimiento que conecta.",
+      "purpose": "Nuestro propósito",
+      "mission": "Misión",
+      "vision": "Visión",
+      "objective": "Objetivo general",
+      "themeLabel": "TEMA CENTRAL 2027",
+      "themeAside": "Una visión compartida para nuevas posibilidades.",
+      "valuesEyebrow": "02 / LO QUE NOS DEFINE",
+      "valuesTitle": "Los principios detrás del progreso.",
+      "tracksEyebrow": "03 / ÁREAS DE INVESTIGACIÓN",
+      "tracksTitle": "Un espacio para cada frontera del conocimiento.",
+      "tracksSub": "Explora las líneas temáticas propuestas y las áreas de especialidad. Los ejes definitivos estarán sujetos a la convocatoria oficial.",
+      "tracksWord": "líneas temáticas",
+      "areasWord": "áreas de especialidad",
+      "searchPlaceholder": "Buscar líneas o áreas (p. ej., robótica)",
+      "showMore": "Ver las 8 áreas",
+      "showLess": "Mostrar menos",
+      "allTracks": "Expandir todas",
+      "collapseTracks": "Contraer todas",
+      "noResults": "No hay resultados para esta búsqueda.",
+      "detailsEyebrow": "04 / INFORMACIÓN ACADÉMICA",
+      "detailsTitle": "Todo empieza con una gran pregunta.",
+      "detailsSub": "Consulta los apartados informativos. Los avisos oficiales aparecerán cuando el comité los confirme.",
+      "pending": "INFORMACIÓN POR CONFIRMAR",
+      "infoNote": "La información definitiva se publicará tras su aprobación.",
+      "program": "Programa preliminar",
+      "programText": "Las actividades y el programa científico se publicarán tras su confirmación.",
+      "programCTA": "Consultar programa",
+      "communityEyebrow": "05 / COLABORACIÓN",
+      "communityTitle": "La innovación sucede cuando trabajamos juntos.",
+      "communityText": "Una conferencia internacional cobra vida con la participación de la academia, los sectores productivos y las redes de investigación.",
+      "community1": "Academia e investigación",
+      "community2": "Industria y tecnología",
+      "community3": "Cooperación internacional",
+      "partners": "Instituciones y patrocinadores por anunciar. No se atribuyen alianzas ni respaldos no confirmados.",
+      "registerEyebrow": "06 / REGISTRO E INFORMACIÓN",
+      "registerTitle": "El siguiente avance comienza con una conversación.",
+      "registerText": "Entérate de las futuras modalidades de participación y prepara tu contribución científica.",
+      "registerCardTitle": "Sé parte de la próxima edición.",
+      "registerCardText": "Convocatoria, calendario, cuotas (si existieran) y registro oficial pendientes de publicación.",
+      "registerAvailable": "REGISTRO DISPONIBLE",
+      "registerPending": "REGISTRO PRÓXIMAMENTE",
+      "registerButton": "Ir al registro oficial",
+      "registerPendingButton": "Consultar convocatoria",
+      "faqEyebrow": "PREGUNTAS FRECUENTES",
+      "faqTitle": "Lo que necesitas saber.",
+      "faq": [
+        [
+          "¿Quiénes pueden participar?",
+          "Investigadores, docentes, estudiantes de posgrado, profesionales y representantes de la industria interesados en ingeniería, innovación y tecnología. Los requisitos específicos serán anunciados en la convocatoria."
+        ],
+        [
+          "¿Se recibirán artículos y pósteres?",
+          "Las modalidades de presentación, extensiones de trabajos, revisión por pares y políticas de publicación aún no están definidas oficialmente."
+        ],
+        [
+          "¿Será presencial, virtual o híbrido?",
+          "La sede y la modalidad del evento aún están pendientes de confirmación."
+        ],
+        [
+          "¿La participación tiene costo?",
+          "Por ahora no se ha anunciado ninguna cuota. Los importes, si aplican, se publicarán junto con las instrucciones oficiales."
+        ]
+      ],
+      "contactEyebrow": "07 / CONTACTO",
+      "contactTitle": "Construyamos la siguiente conexión.",
+      "contactText": "El canal de contacto del comité organizador se anunciará aquí cuando esté disponible.",
+      "contactEmail": "Correo del comité",
+      "contactEmpty": "Pendiente de publicación",
+      "locationTitle": "Sede y formato",
+      "locationEmpty": "Por anunciar",
+      "resourcesTitle": "Recursos académicos",
+      "resourcesEmpty": "Convocatoria y programa por publicar",
+      "footerMessage": "Una propuesta de conferencia científica internacional para 2027.",
+      "footerDisclaimer": "Ejes temáticos propuestos · Sin fechas, patrocinios ni registro confirmados.",
+      "backTop": "Volver al inicio",
+      "titleVariant": "Conferencia internacional",
+      "copyHint": "Puedes compartir la combinación elegida desde la URL."
+    },
+    "en": {
+      "edition": "INTERNATIONAL ACADEMIC CONCEPT · 2027",
+      "identity": "Identity explorer",
+      "previewHint": "Compare both proposals live",
+      "conference": "Conference name",
+      "palette": "Color palette",
+      "language": "Language",
+      "navHome": "Home",
+      "navAbout": "About",
+      "navTracks": "Research tracks",
+      "navDetails": "Conference",
+      "navContact": "Contact",
+      "navJoin": "Participate",
+      "heroEyebrow": "INTERNATIONAL CONFERENCE · 2027 EDITION",
+      "heroLabel": "RESEARCH · ENGINEERING · TECHNOLOGY",
+      "heroDescription": "A meeting point for science, transformative ideas, and technologies shaping our future.",
+      "discover": "Explore research tracks",
+      "know": "Discover the conference",
+      "status": "PROGRAM IN DEVELOPMENT",
+      "dateLabel": "Date",
+      "venueLabel": "Venue",
+      "identityLine": "GLOBAL RESEARCH / REAL IMPACT",
+      "aboutEyebrow": "01 / ABOUT THE CONFERENCE",
+      "aboutTitle": "Ideas that transcend. Knowledge that connects.",
+      "purpose": "Our purpose",
+      "mission": "Mission",
+      "vision": "Vision",
+      "objective": "General objective",
+      "themeLabel": "2027 CONFERENCE THEME",
+      "themeAside": "A shared vision for new possibilities.",
+      "valuesEyebrow": "02 / OUR PRINCIPLES",
+      "valuesTitle": "The values behind progress.",
+      "tracksEyebrow": "03 / RESEARCH AREAS",
+      "tracksTitle": "A place for every frontier of knowledge.",
+      "tracksSub": "Explore the proposed conference tracks and research areas. The final tracks will be subject to the official call for papers.",
+      "tracksWord": "research tracks",
+      "areasWord": "research areas",
+      "searchPlaceholder": "Search tracks or areas (e.g., robotics)",
+      "showMore": "View all 8 areas",
+      "showLess": "Show less",
+      "allTracks": "Expand all",
+      "collapseTracks": "Collapse all",
+      "noResults": "No results match your search.",
+      "detailsEyebrow": "04 / CONFERENCE INFORMATION",
+      "detailsTitle": "Everything starts with a great question.",
+      "detailsSub": "Explore the information sections. Official updates will appear once confirmed by the committee.",
+      "pending": "INFORMATION TO BE CONFIRMED",
+      "infoNote": "This website is a visual identity proposal, not an open call for papers.",
+      "program": "Preliminary program",
+      "programText": "Activities and the scientific program will be published following official confirmation.",
+      "programCTA": "View program",
+      "communityEyebrow": "05 / COLLABORATION",
+      "communityTitle": "Innovation happens when we work together.",
+      "communityText": "An international conference comes alive through the participation of academia, industry, and research networks.",
+      "community1": "Academia & research",
+      "community2": "Industry & technology",
+      "community3": "International cooperation",
+      "partners": "Partner institutions and sponsors will be announced. No unconfirmed institutional endorsements are implied.",
+      "registerEyebrow": "06 / REGISTRATION & INFORMATION",
+      "registerTitle": "The next breakthrough begins with a conversation.",
+      "registerText": "Discover future participation formats and prepare your scientific contribution.",
+      "registerCardTitle": "Be part of the next edition.",
+      "registerCardText": "Call for papers, calendar, possible fees, and official registration have yet to be published.",
+      "registerAvailable": "REGISTRATION OPEN",
+      "registerPending": "REGISTRATION COMING SOON",
+      "registerButton": "Official registration",
+      "registerPendingButton": "Explore the call for papers",
+      "faqEyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "faqTitle": "Everything you need to know.",
+      "faq": [
+        [
+          "Who can participate?",
+          "Researchers, faculty, graduate students, professionals, and industry representatives interested in engineering, innovation, and technology. Specific requirements will be provided in the call for papers."
+        ],
+        [
+          "Will papers and posters be accepted?",
+          "Presentation formats, paper lengths, peer-review processes, and publication policies have not yet been officially established."
+        ],
+        [
+          "Will the event be on-site, online, or hybrid?",
+          "The venue and event format are still to be confirmed."
+        ],
+        [
+          "Is there a registration fee?",
+          "No fees have been announced. Applicable costs, if any, will be published with the official instructions."
+        ]
+      ],
+      "contactEyebrow": "07 / CONTACT",
+      "contactTitle": "Let's build the next connection.",
+      "contactText": "The organizing committee's contact channel will be announced here when available.",
+      "contactEmail": "Committee email",
+      "contactEmpty": "Not yet available",
+      "locationTitle": "Venue & format",
+      "locationEmpty": "To be announced",
+      "resourcesTitle": "Academic resources",
+      "resourcesEmpty": "Call for papers and program forthcoming",
+      "footerMessage": "An international scientific conference proposal for 2027.",
+      "footerDisclaimer": "Proposed research tracks · Dates, sponsors, and registration not yet confirmed.",
+      "backTop": "Back to top",
+      "titleVariant": "International conference",
+      "copyHint": "Share your preferred combination using the page URL."
+    }
+  },
+  "details": {
+    "es": [
+      {
+        "name": "Convocatoria",
+        "heading": "Investigación que merece compartirse",
+        "text": "Las modalidades de envío, requisitos de los manuscritos, lineamientos editoriales, criterios de evaluación y fechas límite se anunciarán en la convocatoria oficial. Por ahora no se ha habilitado la recepción de trabajos."
+      },
+      {
+        "name": "Fechas importantes",
+        "heading": "Tu calendario académico",
+        "text": "El calendario de envío de trabajos, revisión, notificación, registro y celebración de la conferencia está pendiente de confirmación. No se anuncian fechas no aprobadas."
+      },
+      {
+        "name": "Programa y actividades",
+        "heading": "Ideas, diálogo y nuevas conexiones",
+        "text": "Se contemplan espacios para conferencias, presentaciones de investigación, pósteres y actividades académicas. Las sesiones, horarios y participantes quedarán sujetos al programa oficial."
+      },
+      {
+        "name": "Comité científico",
+        "heading": "Calidad académica e integridad",
+        "text": "La integración del comité organizador y científico, así como los procedimientos de evaluación y dictamen, se publicarán una vez que sean aprobados."
+      },
+      {
+        "name": "Sede y modalidad",
+        "heading": "Un encuentro sin fronteras",
+        "text": "La ubicación, modalidad presencial, virtual o híbrida, las posibles cuotas y los requisitos de asistencia se comunicarán únicamente cuando exista información oficial."
+      }
+    ],
+    "en": [
+      {
+        "name": "Call for papers",
+        "heading": "Research worth sharing",
+        "text": "Submission formats, manuscript requirements, editorial guidelines, review criteria, and deadlines will be announced in the official call for papers. Submissions have not yet opened."
+      },
+      {
+        "name": "Important dates",
+        "heading": "Your academic calendar",
+        "text": "Dates for submissions, peer review, decisions, registration, and the conference are yet to be confirmed. No unapproved dates are announced."
+      },
+      {
+        "name": "Program & activities",
+        "heading": "Ideas, dialogue and new connections",
+        "text": "The proposed program may include keynotes, research presentations, posters, and academic activities. Sessions, speakers, and schedules are subject to an official program."
+      },
+      {
+        "name": "Scientific committee",
+        "heading": "Academic quality and integrity",
+        "text": "Names of organizing and scientific committee members and the review process will be published once officially approved."
+      },
+      {
+        "name": "Venue & format",
+        "heading": "A meeting without boundaries",
+        "text": "Venue, on-site, virtual or hybrid format, potential fees, and attendance requirements will be published only after official confirmation."
+      }
+    ]
+  },
+  "call": {
+    "es": [
+      [
+        "01",
+        "Prepara tu contribución",
+        "Selecciona una línea temática. Prepara el título, resumen, palabras clave, autores, afiliaciones y manuscrito original."
+      ],
+      [
+        "02",
+        "Consulta los lineamientos",
+        "La plantilla, idioma, extensión, formatos de presentación y criterios de revisión se publicarán en la convocatoria definitiva."
+      ],
+      [
+        "03",
+        "Envía tu trabajo",
+        "Cuando se habilite la plataforma, registra tus datos y carga el documento según las instrucciones oficiales. Espera la notificación del comité."
+      ]
+    ],
+    "en": [
+      [
+        "01",
+        "Prepare your contribution",
+        "Choose a research track and prepare the title, abstract, keywords, authors, affiliations and original manuscript."
+      ],
+      [
+        "02",
+        "Check author guidelines",
+        "The template, language, length, presentation formats and review criteria will be published in the final call."
+      ],
+      [
+        "03",
+        "Submit your work",
+        "Once the submission platform opens, enter your details and upload your manuscript following the official instructions. Await the committee decision."
+      ]
+    ]
+  },
+  "registration": {
+    "es": [
+      "Elige tu modalidad: autor o asistente, según la convocatoria.",
+      "Completa tus datos personales, académicos y de contacto en el formulario oficial cuando se habilite.",
+      "Si eres autor, vincula tu trabajo y sigue las instrucciones de aceptación.",
+      "Realiza el pago únicamente si se anuncia una cuota oficial y conserva tu confirmación."
+    ],
+    "en": [
+      "Choose your participation type: author or attendee, according to the call.",
+      "Enter your personal, academic and contact details in the official form once available.",
+      "Authors should link their submission and follow acceptance instructions.",
+      "Pay only if an official fee is announced and keep your confirmation."
+    ]
+  }
+}

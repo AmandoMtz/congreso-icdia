@@ -1,0 +1,34 @@
+@model ConferencePage
+<!doctype html>
+<html lang="@Model.Lang">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#330e17" />
+<meta name="description" content="ENGINEX 2027. @Model.C("official"). @Model.Local("theme")" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<title>@Model.PageTitle | ENGINEX 2027 | @Model.C("official")</title>
+<script src="~/js/site.js" asp-append-version="true" defer></script>
+</head>
+<body>
+<div class="site" data-palette="vino">
+<a href="#principal" class="skip-link">@Model.L("Saltar al contenido", "Skip to content")</a>
+<div class="topline"><div class="container topline-inner"><span><span class="topline-dot"></span> @Model.T("edition")</span><span>RESEARCH <span class="topline-star">✳</span> CONNECTION <span class="topline-star">✳</span> IMPACT</span></div></div>
+<header class="header"><div class="container header-inner">
+<a href="@Model.Link("/")" class="logo" aria-label="ENGINEX 2027 - @Model.T("navHome")"><span class="logo-mark">@Model.Icon("Network",27,1.9)</span><span class="logo-type">ENGINEX<b>2027</b><small>INTERNATIONAL CONFERENCE</small></span></a>
+<nav class="nav" id="principal-nav" aria-label="@Model.L("Navegación principal","Main navigation")">
+@foreach (var nav in Model.Navigation)
+{
+    <a href="@Model.Link(nav.Path)" aria-current="@(nav.Path == Model.Current ? "page" : null)" class="@(nav.Path == "/participate/" ? "nav-cta" : null)">@nav.Label @if(nav.Path == "/participate/") { @Model.Icon("ArrowUpRight",16) }</a>
+}
+</nav>
+<a class="language-button" href="@Model.LanguageLink" aria-label="@Model.L("Cambiar idioma a inglés","Change language to Spanish")">@Model.L("EN","ES")</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="principal-nav" aria-label="@Model.L("Abrir menú","Open menu")" data-open-label="@Model.L("Abrir menú","Open menu")" data-close-label="@Model.L("Cerrar menú","Close menu")"><span data-menu-open>@Model.Icon("Menu")</span><span data-menu-close hidden>@Model.Icon("X")</span></button>
+</div></header>
+<main id="principal">@RenderBody()</main>
+<footer><div class="container footer-top"><div><div class="footer-brand"><span class="footer-mark">@Model.Icon("CircuitBoard",27)</span><strong>ENGINEX<span>2027</span></strong></div><p>@Model.T("footerMessage")</p></div><div class="footer-links"><a href="@Model.Link("/about/")">@Model.T("navAbout")</a><a href="@Model.Link("/research-tracks/")">@Model.T("navTracks")</a><a href="@Model.Link("/call-for-papers/")">Call for Papers</a><a href="@Model.Link("/participate/")">@Model.T("navJoin")</a></div><a href="#principal" class="to-top">@Model.T("backTop") @Model.Icon("ArrowUpRight",18)</a></div><div class="container footer-bottom"><span>© 2027 ENGINEX · @Model.T("titleVariant")</span><span>@Model.T("footerDisclaimer")</span></div></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+@page "/about"
+@model ConferencePage
+<section class="section about" id="nosotros"><div class="container"><div class="section-head about-head"><div><p class="eyebrow">@Model.T("aboutEyebrow")</p><h2>@Model.T("aboutTitle")</h2></div><div class="section-aside"><span class="monogram">E<span>✳</span></span><p>INTERNATIONAL / MULTIDISCIPLINARY / 2027</p></div></div>
+<div class="about-grid"><div class="about-description"><p class="eyebrow">@Model.T("purpose")</p><p class="about-text">@Model.Local("about")</p><a class="text-action" href="@Model.Link("/research-tracks/")">@Model.T("discover") @Model.Icon("ArrowUpRight",19)</a></div><div class="purpose-stack">
+@{ var purposes = new[] { "mission", "vision", "objective" }; }
+@for (var i = 0; i < purposes.Length; i++) { <article class="purpose-card"><div class="purpose-number">@((i+1).ToString("D2"))</div><div><h3>@Model.T(purposes[i])</h3><p>@Model.Local(purposes[i])</p></div></article> }
+</div></div></div></section>
+<section class="theme-banner"><div class="container theme-inner"><div><span class="eyebrow light">@Model.T("themeLabel")</span><h2>@Model.Local("theme")</h2><p>@Model.T("themeAside")</p></div><div class="theme-ornament" aria-hidden="true">@Model.Icon("Orbit",190,.7)<span>2027</span></div></div></section>
+<section class="section values"><div class="container values-layout"><div><p class="eyebrow">@Model.T("valuesEyebrow")</p><h2>@Model.T("valuesTitle")</h2></div><div class="values-list">
+@for(var i = 0; i < Model.Values.Length; i++) { <div class="value-item"><span>@((i+1).ToString("D2"))</span><strong>@ConferencePage.S(Model.Values[i],Model.Lang)</strong>@Model.Icon("ArrowUpRight",18)</div> }
+</div></div></section>
+<section class="section community"><div class="container"><div class="section-head"><div><p class="eyebrow">@Model.T("communityEyebrow")</p><h2>@Model.T("communityTitle")</h2><p class="section-desc">@Model.T("communityText")</p></div></div><div class="community-grid"><div>@Model.Icon("Microscope",38)<span>01 / ACADEMIA</span><h3>@Model.T("community1")</h3></div><div>@Model.Icon("Factory",38)<span>02 / INDUSTRY</span><h3>@Model.T("community2")</h3></div><div>@Model.Icon("Globe2",38)<span>03 / GLOBAL</span><h3>@Model.T("community3")</h3></div></div><p class="partners-note">@Model.Icon("ShieldCheck",17) @Model.T("partners")</p></div></section>

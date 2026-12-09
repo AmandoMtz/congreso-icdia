@@ -1,0 +1,11 @@
+@page
+@model ConferencePage
+<section class="hero" id="inicio"><div class="hero-grain" aria-hidden="true"></div><div class="container hero-layout"><div class="hero-copy">
+<span class="hero-eyebrow"><span class="hero-indicator"></span> @Model.T("heroEyebrow")</span><p class="hero-pretitle">@Model.T("heroLabel")</p>
+<h1>ENGINEX<span class="year">2027<span class="year-dot">.</span></span></h1><div class="hero-english">@Model.C("official")</div><p class="hero-spanish">@Model.C("spanish")</p><div class="hero-rule"></div>
+<p class="hero-tagline">@Model.C(Model.Spanish ? "taglineEs" : "tagline")</p><p class="hero-tagline-alt">@Model.C(Model.Spanish ? "tagline" : "taglineEs")</p>
+<div class="hero-actions"><a class="btn btn-main" href="@Model.Link("/call-for-papers/")">Call for Papers @Model.Icon("ArrowUpRight",20)</a><a class="btn-text" href="@Model.Link("/participate/")">@Model.L("Registro","Registration") @Model.Icon("ArrowRight",18)</a></div>
+<div class="hero-meta"><span>@Model.Icon("CalendarDays",17)<strong>2027</strong> · @Model.Date</span><span>@Model.Icon("MapPin",17) @Model.Venue</span></div></div>
+<figure class="campus-photo"><img src="/facultad.webp" alt="Facultad de Ingeniería Arturo Narro Siller" width="750" height="500" fetchpriority="high"/><figcaption><strong>Universidad Autónoma de Tamaulipas</strong><span>Facultad de Ingeniería Arturo Narro Siller · Tampico, México</span><small>@Model.L("Sede propuesta · por confirmar","Proposed venue · pending confirmation")</small></figcaption></figure></div>
+<div class="container hero-footer"><span>@Model.T("identityLine")</span><a href="@Model.Link("/about/")">@Model.T("navAbout") <span>↗</span></a></div></section>
+<div class="statement-strip"><div class="container statement-inner"><span>RESEARCH</span><span class="asterisk">✳</span><span>INNOVATION</span><span class="asterisk">✳</span><span>ENGINEERING</span><span class="asterisk">✳</span><span>FUTURE</span></div></div>

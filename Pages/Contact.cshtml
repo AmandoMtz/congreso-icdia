@@ -1,0 +1,5 @@
+@page "/contact"
+@model ConferencePage
+<section class="section contact-section" id="contacto"><div class="container"><div class="section-head"><div><p class="eyebrow">@Model.T("contactEyebrow")</p><h2>@Model.T("contactTitle")</h2><p class="contact-intro">@Model.T("contactText")</p></div><div class="contact-mark">@Model.Icon("Waves",82,.9)</div></div><div class="contact-grid"><article>@Model.Icon("Mail",27)<h3>@Model.T("contactEmail")</h3>
+@if(!string.IsNullOrWhiteSpace(Model.Config.ContactEmail)) { <a class="text-action" href="@("mailto:"+Model.Config.ContactEmail)">@Model.Config.ContactEmail @Model.Icon("ArrowUpRight",16)</a> } else { <p>@Model.T("contactEmpty")</p> }
+</article><article>@Model.Icon("MapPin",27)<h3>@Model.T("locationTitle")</h3><p>@Model.T("locationEmpty")</p></article><article>@Model.Icon("CalendarDays",27)<h3>@Model.T("resourcesTitle")</h3><p>@Model.T("resourcesEmpty")</p></article></div></div></section>

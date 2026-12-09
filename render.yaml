@@ -1,13 +1,8 @@
 services:
   - type: web
-    name: enginex-2027
-    runtime: static
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
+    name: enginex-2027-aspnet
+    runtime: docker
+    plan: free
+    branch: aspnet
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
