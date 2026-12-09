@@ -1,0 +1,1 @@
+La hoja CSS conserva las referencias a Visby CF. Importa los archivos .woff2 desde tu proyecto original, siempre que tengas licencia de uso web. Usa Importar-Fuentes.ps1 en la raíz. Sin esos archivos el navegador usa Arial como alternativa.

@@ -1,0 +1,14 @@
+@page "/research-tracks"
+@model ConferencePage
+@{ var icons = new[] { "BrainCircuit","Cpu","Building2","Leaf","Bot","Atom","Sparkles","Handshake","HeartPulse","Network" }; }
+<section class="section tracks-section" id="ejes"><div class="container">
+<div class="section-head"><div><p class="eyebrow">@Model.T("tracksEyebrow")</p><h2>@Model.T("tracksTitle")</h2></div><p class="section-desc">@Model.T("tracksSub")</p></div>
+<div class="track-toolbar"><div class="track-count"><strong>@Model.Tracks.Length.ToString("D2")</strong><span>@Model.T("tracksWord")<small>@(Model.Tracks.Sum(x => x.GetProperty("areas").GetArrayLength())) @Model.T("areasWord")</small></span></div><label class="track-search">@Model.Icon("Search",19)<input id="track-search" type="search" placeholder="@Model.T("searchPlaceholder")" aria-label="@Model.T("searchPlaceholder")"/><button type="button" id="clear-search" aria-label="@Model.L("Borrar búsqueda","Clear search")" hidden>@Model.Icon("X",16)</button></label><button class="expand-all" type="button" id="expand-all" data-expand="@Model.T("allTracks")" data-collapse="@Model.T("collapseTracks")"><span>@Model.T("allTracks")</span> @Model.Icon("ChevronDown",17)</button></div>
+<div class="track-grid">
+@for (var i=0;i<Model.Tracks.Length;i++) {
+var track = Model.Tracks[i]; var areas = track.GetProperty("areas").EnumerateArray().ToArray(); var open = i==0;
+<article class="track-card" data-track><div class="track-card-top"><div class="track-icon">@Model.Icon(icons[i % icons.Length],28,1.55)</div><span>TRACK @((i+1).ToString("D2"))</span></div><h3>@ConferencePage.S(track,Model.Spanish ? "titleEs" : "title")</h3><p class="track-subtitle">@ConferencePage.S(track,Model.Spanish ? "title" : "titleEs")</p><div class="track-areas"><ul id="areas-@i">
+@for(var j=0;j<areas.Length;j++) { <li data-extra="@(j>=4 ? "true" : "false")" hidden="@(j>=4 && !open)">@areas[j].GetString()</li> }
+</ul></div><button class="track-expand" type="button" aria-expanded="@(open ? "true" : "false")" aria-controls="areas-@i" data-more="@Model.T("showMore")" data-less="@Model.T("showLess")"><span>@(open ? Model.T("showLess") : Model.T("showMore"))</span><span data-icon-open hidden="@(!open)">@Model.Icon("ChevronUp",17)</span><span data-icon-closed hidden="@open">@Model.Icon("Plus",17)</span></button></article>
+}
+</div><div class="no-results" hidden>@Model.Icon("Search",32)<p>@Model.T("noResults")</p></div></div></section>

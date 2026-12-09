@@ -1,0 +1,9 @@
+@page "/conference"
+@model ConferencePage
+<section class="section details-section" id="detalles"><div class="container"><div class="section-head"><div><p class="eyebrow">@Model.T("detailsEyebrow")</p><h2>@Model.T("detailsTitle")</h2></div><p class="section-desc">@Model.T("detailsSub")</p></div><div class="details-layout"><div class="details-tabs" role="tablist" aria-label="@Model.T("navDetails")">
+@for(var i=0;i<Model.Details.Length;i++) { <button id="tab-@i" type="button" role="tab" aria-selected="@(i==0 ? "true" : "false")" aria-controls="detail-@i" tabindex="@(i==0 ? 0 : -1)" class="@(i==0 ? "active" : "")"><span>@((i+1).ToString("D2"))</span>@ConferencePage.S(Model.Details[i],"name") @Model.Icon("ArrowUpRight",17)</button> }
+</div><div class="detail-panels">
+@for(var i=0;i<Model.Details.Length;i++) { <div id="detail-@i" class="details-panel" role="tabpanel" aria-labelledby="tab-@i" hidden="@(i!=0)"><div class="panel-top"><span class="detail-status"><span></span> @Model.T("pending")</span>@Model.Icon("ClipboardList",45,1.2)</div><span class="panel-index">@((i+1).ToString("D2")) / 05</span><h3>@ConferencePage.S(Model.Details[i],"heading")</h3><p>@ConferencePage.S(Model.Details[i],"text")</p><div class="panel-bottom"><span>@Model.T("infoNote")</span>@Model.Icon("ArrowUpRight",21)</div></div> }
+</div></div><div class="program-row"><div>@Model.Icon("BookOpen",26)<div><h3>@Model.T("program")</h3><p>@Model.T("programText")</p></div></div>
+@if(!string.IsNullOrWhiteSpace(Model.Config.ProgramUrl)) { <a href="@Model.Config.ProgramUrl" target="_blank" rel="noopener noreferrer" class="text-action">@Model.T("programCTA") @Model.Icon("ArrowUpRight",18)</a> } else { <span class="forthcoming">@Model.T("pending")</span> }
+</div></div></section>

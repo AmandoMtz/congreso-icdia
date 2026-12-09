@@ -271,3 +271,9 @@ footer{background:var(--deep);color:var(--hero-ink)}
 .site>main{flex:1}
 .nav>a[aria-current="page"]:not(.nav-cta){color:var(--primary);text-decoration:underline;text-underline-offset:7px}
 .nav-cta[aria-current="page"]{background:var(--primary)}
+
+/* ASP.NET Razor: disclosure states, mobile menu, and accessible tab panels. */
+[hidden]{display:none!important}
+.detail-panels{display:flex;min-width:0}.detail-panels>.details-panel{width:100%}
+.language-button{display:inline-flex;align-items:center;justify-content:center}
+.menu-toggle span,.track-expand [data-icon-open],.track-expand [data-icon-closed],.faq-item [data-icon-open],.faq-item [data-icon-closed]{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
